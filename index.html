@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creative Image Toolbox – Alle Foto- & Grafik-Tools</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+      }
+
+      body {
+        background-color: #f3f4f6;
+        color: #1f2937;
+        padding-bottom: 4rem;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        color: #ffffff;
+        padding: 3.5rem 1.5rem 4.5rem;
+        text-align: center;
+      }
+
+      .header-badge {
+        display: inline-block;
+        background: rgba(59, 130, 246, 0.2);
+        color: #93c5fd;
+        border: 1px solid rgba(59, 130, 246, 0.4);
+        padding: 0.3rem 0.85rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .header h1 {
+        font-size: 2.4rem;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        margin-bottom: 0.8rem;
+      }
+
+      .header p {
+        max-width: 680px;
+        margin: 0 auto;
+        color: #cbd5e1;
+        font-size: 1.08rem;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1220px;
+        margin: -2.2rem auto 0;
+        padding: 0 1.5rem;
+      }
+
+      .filter-bar {
+        background: #ffffff;
+        padding: 1rem 1.25rem;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+      }
+
+      .search-box {
+        flex: 1;
+        min-width: 240px;
+      }
+
+      .search-box input {
+        width: 100%;
+        padding: 0.65rem 1rem;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      .search-box input:focus {
+        border-color: #2563eb;
+      }
+
+      .category-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+
+      .tab-btn {
+        padding: 0.5rem 0.95rem;
+        border-radius: 8px;
+        border: 1px solid #e5e7eb;
+        background: #f9fafb;
+        color: #4b5563;
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+
+      .tab-btn:hover {
+        background: #e5e7eb;
+      }
+
+      .tab-btn.active {
+        background: #2563eb;
+        color: #ffffff;
+        border-color: #2563eb;
+      }
+
+      .tools-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.4rem;
+      }
+
+      .tool-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 1.5rem;
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .tool-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.1);
+        border-color: #2563eb;
+      }
+
+      .tool-card[hidden] {
+        display: none;
+      }
+
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+      }
+
+      .tool-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+      }
+
+      .tool-tag {
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 0.25rem 0.6rem;
+        border-radius: 6px;
+        background: #f3f4f6;
+        color: #4b5563;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+      }
+
+      .tool-card h2 {
+        font-size: 1.18rem;
+        color: #111827;
+        margin-bottom: 0.55rem;
+      }
+
+      .tool-card p {
+        font-size: 0.92rem;
+        color: #4b5563;
+        line-height: 1.55;
+        margin-bottom: 1.4rem;
+      }
+
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 0.9rem;
+        border-top: 1px solid #f3f4f6;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #2563eb;
+      }
+
+      .tool-card:hover .arrow {
+        transform: translateX(4px);
+      }
+
+      .arrow {
+        transition: transform 0.2s;
+      }
+
+      .no-results {
+        text-align: center;
+        padding: 3rem 1rem;
+        color: #6b7280;
+        font-size: 1rem;
+      }
+
+      .no-results[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-badge">100 % Browser-basiert &amp; Lokal</div>
+      <h1>Creative Image Toolbox</h1>
+      <p>
+        Deine zentrale Sammlung für Bildbearbeitung, Retusche, Fotomontagen und
+        Zeichenhilfen. Wähle ein Werkzeug aus, um direkt loszulegen.
+      </p>
+    </header>
+
+    <main class="container">
+      <div class="filter-bar">
+        <div class="search-box">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Tool suchen (z. B. GIF, Retusche, Zeichnung, Freistellen)..."
+          />
+        </div>
+        <div class="category-tabs" id="categoryTabs">
+          <button class="tab-btn active" data-filter="all">Alle (8)</button>
+          <button class="tab-btn" data-filter="retusche">
+            Retusche &amp; Restore
+          </button>
+          <button class="tab-btn" data-filter="montage">
+            Montage &amp; Schnitt
+          </button>
+          <button class="tab-btn" data-filter="kreativ">
+            Zeichnen &amp; Animation
+          </button>
+        </div>
+      </div>
+
+      <div class="tools-grid" id="toolsGrid">
+        <a
+          href="https://ralbersme.github.io/myConverter/"
+          class="tool-card"
+          data-category="kreativ"
+          data-keywords="zeichnung bleistift tusche kohle buntstift skizze"
+        >
+          <div>
+            <div class="card-top">
+              <div
+                class="tool-icon"
+                style="background: #eff6ff; color: #2563eb"
+              >
+                ✏️
+              </div>
+              <span class="tool-tag">Kreativ</span>
+            </div>
+            <h2>SketchStudio (Foto zu Zeichnung)</h2>
+            <p>
+              Wandelt Fotos in Bleistift-, Tusche-, Kohle- oder
+              Buntstiftzeichnungen um – inklusive Papierstruktur,
+              Vergleichs-Slider und Zeichenraster.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>Tool öffnen</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+        </a>
+
+        <a
+          href="https://ralbersme.github.io/myRemover/"
+          class="tool-card"
+          data-category="retusche"
+          data-keywords="objekte entfernen radierer kopierstempel retusche bereinigen"
+        >
+          <div>
+            <div class="card-top">
+              <div
+                class="tool-icon"
+                style="background: #fff1f2; color: #e11d48"
+              >
+                🪄
+              </div>
+              <span class="tool-tag">Retusche</span>
+            </div>
+            <h2>MagicEraser Pro (Objekte entfernen)</h2>
+            <p>
+              Übermale störende Personen, Kabel oder Flecken und lasse sie per
+              Inpainting verschwinden – inklusive Kopierstempel, Zoom und
+              Zuschnitt.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>Tool öffnen</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+        </a>
+
+        <a
+          href="https://ralbersme.github.io/myAssembly"
+          class="tool-card"
+          data-category="montage"
+          data-keywords="fotomontage ebenen collage text mischmodi schatten"
+        >
+          <div>
+            <div class="card-top">
+              <div
+                class="tool-icon"
+                style="background: #f5f3ff; color: #7c3aed"
+              >
+                🖼️
+              </div>
+              <span class="tool-tag">Montage</span>
+            </div>
+            <h2>MontageStudio Pro (Fotomontage)</h2>
+            <p>
+              Kombiniere Hintergründe mit mehreren Bildebenen und Texten, nutze
+              Mischmodi, Tiefenschärfe (Bokeh), Schlagschatten und
+              Lichtanpassung.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>Tool öffnen</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+        </a>
+
+        <a
+          href="https://ralbersme.github.io/mySwap/"
+          class="tool-card"
+          data-category="montage"
+          data-keywords="face swap gesicht tauschen 3d hautton porträt"
+        >
+          <div>
+            <div class="card-top">
+              <div
+                class="tool-icon"
+                style="background: #fef3c7; color: #d97706"
+              >
+                🎭
+              </div>
+              <span class="tool-tag">Montage</span>
+            </div>
+            <h2>FaceSwapStudio 3D (Gesichtstausch)</h2>
+            <p>
+              Tausche Gesichter präzise über 3-Punkt-Ausrichtung,
+              3D-Achsendrehung (X/Y/Z), automatische RGB-Hauttonangleichung und
+              Vordergrund-Radierer.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>Tool öffnen</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+        </a>
+
+        <a
+          href="https://ralbersme.github.io/myRestore/"
+          class="tool-card"
+          data-category="retusche"
+          data-keywords="restaurieren alte fotos kolorieren schwarz weiß entgilben kratzer"
+        >
+          <div>
+            <div class="card-top">
+              <div
+                class="tool-icon"
+                style="background: #ecfdf5; color: #059669"
+              >
+                🕰️
+              </div>
+              <span class="tool-tag">Retusche</span>
+            </div>
+            <h2>PhotoRestoreStudio (Restaurieren)</h2>
+            <p>
+              Entferne Gelbstiche, Staub und Kratzer aus alten Fotos und
+              koloriere Schwarz-Weiß-Aufnahmen per Szenen-Automatik, Zauberstab
+              oder Pinsel.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>Tool öffnen</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+        </a>
+
+        <a
+          href="https://ralbersme.github.io/myExpand/"
+          class="tool-card"
+          data-category="montage"
+          data-keywords="bilder erweitern outpainting ränder vergrößern 16:9 9:16"
+        >
+          <div>
+            <div class="card-top">
+              <div
+                class="tool-icon"
+                style="background: #e0f2fe; color: #0284c7"
+              >
+                ↔️
+              </div>
+              <span class="tool-tag">Montage</span>
+            </div>
+            <h2>ImageExpandStudio (Bilder erweitern)</h2>
+            <p>
+              Vergrößere Bildränder nahtlos per Spiegel-Kanten,
+              Unschärfe-Hintergrund oder Farbverlauf – mit direktem Mausziehen,
+              Format-Presets und Randtext.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>Tool öffnen</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+        </a>
+
+        <a
+          href="https://ralbersme.github.io/myGif/"
+          class="tool-card"
+          data-category="kreativ"
+          data-keywords="gif erstellen animation bilder video fps loop"
+          target="_blank"
+        >
+          <div>
+            <div class="card-top">
+              <div
+                class="tool-icon"
+                style="background: #fae8ff; color: #c026d3"
+              >
+                🎞️
+              </div>
+              <span class="tool-tag">Animation</span>
+            </div>
+            <h2>GIF-Studio (GIF-Erstellungstool)</h2>
+            <p>
+              Erstelle animierte GIFs aus einzelnen Bildsequenzen oder
+              Videoclips – mit einstellbarer Geschwindigkeit (FPS), Loop-Modus
+              und Text-Overlays.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>Tool öffnen</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+        </a>
+
+        <a
+          href="https://ralbersme.github.io/myCut/"
+          class="tool-card"
+          data-category="montage"
+          data-keywords="cut ausschneiden freistellen transparent png lasso zuschneiden"
+          target="_blank"
+        >
+          <div>
+            <div class="card-top">
+              <div
+                class="tool-icon"
+                style="background: #ffedd5; color: #ea580c"
+              >
+                ✂️
+              </div>
+              <span class="tool-tag">Schnitt</span>
+            </div>
+            <h2>CutStudio (Ausschneiden &amp; Freistellen)</h2>
+            <p>
+              Schneide Motive per Lasso, Zauberstab oder Form-Maske präzise aus
+              und exportiere sie mit transparentem Hintergrund als PNG.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>Tool öffnen</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+        </a>
+
+        <a
+          href="https://ralbersme.github.io/myGrid/"
+          class="tool-card"
+          data-category="kreativ"
+          data-keywords="grid raster gitter zeichenhilfe proportionen abzeichnen"
+          target="_blank"
+        >
+          <div>
+            <div class="card-top">
+              <div
+                class="tool-icon"
+                style="background: #f1f5f9; color: #334155"
+              >
+                #️⃣
+              </div>
+              <span class="tool-tag">Zeichenhilfe</span>
+            </div>
+            <h2>GridMaster (Zeichenraster-Tool)</h2>
+            <p>
+              Lege maßstabsgetreue Hilfsgitter (Quadrate, Diagonalen, Goldener
+              Schnitt) mit wählbarer Linienfarbe über Vorlagen zum Abzeichnen
+              auf Papier.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>Tool öffnen</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="no-results" id="noResults" hidden>
+        Keine passenden Tools für deine Suche gefunden.
+      </div>
+    </main>
+
+    <script>
+      const searchInput = document.getElementById("searchInput");
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const toolCards = document.querySelectorAll(".tool-card");
+      const noResults = document.getElementById("noResults");
+
+      let activeCategory = "all";
+
+      const allTab = document.querySelector('.tab-btn[data-filter="all"]');
+      if (allTab) {
+        allTab.textContent = "Alle (" + toolCards.length + ")";
+      }
+
+      function filterTools() {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        toolCards.forEach((card) => {
+          const category = card.getAttribute("data-category");
+          const keywords = (
+            card.getAttribute("data-keywords") || ""
+          ).toLowerCase();
+          const title = card.querySelector("h2").textContent.toLowerCase();
+          const desc = card.querySelector("p").textContent.toLowerCase();
+
+          const matchesCategory =
+            activeCategory === "all" || category === activeCategory;
+          const matchesSearch =
+            query === "" ||
+            title.includes(query) ||
+            desc.includes(query) ||
+            keywords.includes(query);
+
+          if (matchesCategory && matchesSearch) {
+            card.hidden = false;
+            visibleCount++;
+          } else {
+            card.hidden = true;
+          }
+        });
+
+        noResults.hidden = visibleCount > 0;
+      }
+
+      searchInput.addEventListener("input", filterTools);
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCategory = btn.getAttribute("data-filter");
+          filterTools();
+        });
+      });
+    </script>
+  </body>
+</html>
