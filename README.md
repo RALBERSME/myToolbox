@@ -36,6 +36,12 @@ Alle verlinkten Anwendungen laufen vollständig clientseitig im Arbeitsspeicher 
 
 ---
 
+## ⚠️ Rechtlicher Hinweis zur Nutzung
+
+Die gesamte Bildverarbeitung erfolgt lokal auf dem Endgerät des Nutzers, ohne dass Dateien an einen Server übertragen werden. Der Nutzer ist selbst dafür verantwortlich, dass durch das Bearbeiten, Verändern oder Weiterverwenden der Bilder keine fremden Urheber-, Marken- oder Persönlichkeitsrechte (Recht am eigenen Bild) verletzt werden.
+
+---
+
 ## 🚀 Lokale Nutzung
 
 Da das Projekt aus reinem HTML, CSS und Vanilla JavaScript besteht, ist kein Build-Schritt erforderlich:
